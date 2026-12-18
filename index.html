@@ -19,7 +19,8 @@
   :root{--bg:#0e0f12;--card:#191b20;--ink:#f2f3f5;--sub:#9aa1ad;--line:#2a2d34;--chip:#23262e;--btn:#f2f3f5;--btnink:#16181d}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;
+  scroll-padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -32,8 +33,10 @@ a.btn{gap:6px}
 .btn .gicon{height:19px;width:auto;flex:0 0 auto}
 .btn svg.bicon{width:17px;height:17px;flex:0 0 auto}
 .layout{display:block}
-.mapwrap{position:relative;z-index:20;background:var(--bg)}
-body[data-mapmode="fixed"] .mapwrap{position:sticky;top:0}
+.mapwrap{position:relative;z-index:20;background:var(--card);
+  margin:12px 14px 4px 30px;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 10px 30px rgba(20,24,40,.10)}
+body[data-mapmode="fixed"] .mapwrap{position:sticky;top:8px}
 body[data-mapmode="hidden"] .mapwrap{display:none}
 [hidden]{display:none!important}
 .picker{max-width:880px;margin:0 auto;padding:28px 20px 40px 30px}
@@ -55,15 +58,42 @@ body[data-mapmode="hidden"] .mapwrap{display:none}
 #map{height:var(--maph);min-height:220px;width:100%;position:relative;z-index:1}
 #mapFallback{position:absolute;top:0;left:0;width:100%;height:var(--maph);min-height:220px;object-fit:cover;display:none}
 #mapFallback.show{display:block;position:relative}
-.mapbar{display:flex;gap:8px;align-items:center;padding:8px 12px 8px 28px;flex-wrap:wrap}
+.mapbar{position:absolute;top:10px;right:10px;z-index:25;display:flex;flex-direction:column;
+  align-items:flex-end;gap:6px;pointer-events:none}
+.mapbar>*{pointer-events:auto}
 .mapbar .seg{display:flex;background:var(--chip);border-radius:999px;padding:3px}
 .mapbar .seg button{border:0;background:transparent;color:var(--sub);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .mapbar .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.mapbar .loc{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.mapbar .locmsg{font-size:12px;color:var(--sub)}
-.mapbar .overview{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.mapbar .loc,.mapbar .overview{border:1px solid rgba(255,255,255,.7);color:var(--ink);
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;white-space:nowrap;
+  background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:0 8px 24px rgba(20,24,40,.18),inset 0 1px 0 rgba(255,255,255,.95)}
 .mapbar .overview.on{background:var(--btn);color:var(--btnink)}
-#focusLabel{font-size:13px;font-weight:700}
+.mapbar .locmsg{font-size:12px;color:var(--ink);max-width:190px;line-height:1.45;
+  border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:7px 11px;
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.45));
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:0 8px 24px rgba(20,24,40,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.mapbar .locmsg:empty{display:none}
+.mapbar .legend{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600}
+.mapbar .legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mapbar .legend i{display:inline-block;width:16px;height:4px;border-radius:2px;flex:0 0 auto}
+@media (prefers-color-scheme:dark){
+  .mapbar .loc,.mapbar .overview,.mapbar .locmsg{
+    background:linear-gradient(155deg,rgba(80,87,102,.62),rgba(32,35,42,.5));
+    border-color:rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .mapbar .overview.on{background:var(--btn)}
+}
+#focusLabel{font-size:12.5px;font-weight:700;color:var(--ink);max-width:190px;line-height:1.45;
+  border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:7px 11px;
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.45));
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:0 8px 24px rgba(20,24,40,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){
+  #focusLabel{background:linear-gradient(155deg,rgba(80,87,102,.62),rgba(32,35,42,.5));
+    border-color:rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+}
 #focusLabel:empty{display:none}
 #userEdge{position:absolute;z-index:30;transform:translate(-50%,-50%);pointer-events:none;
   white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink);
@@ -132,7 +162,7 @@ main{max-width:880px;margin:0 auto;padding:4px 14px 30px 30px}
 .dayhead.d1 .tag{background:var(--d1)} .dayhead.d2 .tag{background:var(--d2)}
 .dayhead .cnt{color:var(--sub);font-size:13px}
 .stop{container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden;scroll-margin-top:16px}
-body[data-mapmode="fixed"] .stop{scroll-margin-top:calc(var(--maph) + 118px)}
+body[data-mapmode="fixed"] .stop{scroll-margin-top:calc(var(--maph) + 34px)}
 .stop .head{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;row-gap:3px;
   align-items:start;width:100%;text-align:left;border:0;background:none;color:inherit;padding:14px 16px}
 .stop .no{grid-column:1;grid-row:1;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;
@@ -208,7 +238,9 @@ button.btn.danger{background:var(--chip);color:#d32f2f}
 .setrow .act{border:0;background:var(--chip);color:var(--ink);border-radius:999px;
   padding:8px 16px;font-weight:700;font-size:14px}
 .setrow .act:disabled{opacity:.4;cursor:default}
-.setfoot{margin-top:16px;font-size:12.5px;color:var(--sub);line-height:1.65;padding:0 6px}
+.notify-status{font-size:12.5px;color:var(--sub);line-height:1.6;padding:0 16px 11px}
+.notify-status:empty{display:none}
+.notify-status+.setrow{border-top:1px solid var(--line)}
 .importbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
 .importbox h3{margin:0;font-size:16px}
 .importbox .imp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
@@ -241,16 +273,17 @@ footer a{color:var(--sub)}
 @media (min-width:700px) and (orientation:portrait){
   :root{--maph:42dvh}
   main{padding-left:56px;padding-right:28px}
+  .mapwrap{margin:16px 28px 6px 56px}
 }
 /* Duo 展開橫向 / 桌面：左地圖右行程 */
 @media (min-width:900px) and (orientation:landscape){
   .layout{display:grid;grid-template-columns:minmax(380px,46%) 1fr;align-items:start}
-  .mapwrap{display:flex;flex-direction:column}
+  .mapwrap{display:flex;flex-direction:column;margin:18px 8px 18px 26px}
   #map{height:62dvh;min-height:0}
   #mapFallback{height:62dvh}
-  body[data-mapmode="fixed"] .mapwrap{height:100dvh}
+  body[data-mapmode="fixed"] .mapwrap{height:calc(100dvh - 36px);top:18px}
   body[data-mapmode="fixed"] #map{flex:1;height:auto}
-  body[data-mapmode="fixed"] #mapFallback{height:calc(100dvh - 56px)}
+  body[data-mapmode="fixed"] #mapFallback{height:calc(100dvh - 36px)}
   main{max-width:760px;width:100%;padding:18px 26px calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 44px}
   .stop{scroll-margin-top:24px}
 }
@@ -294,10 +327,10 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
 .weather .wday{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:9px 0;font-size:clamp(12px,4cqw,14px);white-space:nowrap}
 .weather .wday+.wday{border-top:1px solid var(--line)}
+.weather .wday[hidden]{display:none}
+.weather .wday[hidden]+.wday{border-top:0}
 .weather .wday .wl{font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .weather .wday .wr{color:var(--sub);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.weather .wsrc{font-size:11px;color:var(--sub);padding:0 0 9px;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
 .stop.done{opacity:.45}
 .stop.done .name{text-decoration:line-through}
 .notebox{margin-top:12px}
@@ -305,6 +338,7 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
   border-radius:12px;background:var(--bg);color:var(--ink);padding:11px 12px;resize:vertical}
 @media (max-width:430px){
   main{padding-left:20px}
+  .mapwrap{margin-left:20px}
 }
 </style>
 </head>
@@ -320,10 +354,10 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
   <nav id="sideRail" aria-label="底部操作">
     <button id="railBack" aria-label="返回行程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>返回</span></button>
     <div class="rail-sep"></div>
-    <button data-mapday="0" class="on" aria-label="地圖顯示全部日期"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>全部</span></button>
+    <button data-mapday="0" class="on" aria-label="地圖顯示兩天行程"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>兩天</span></button>
     <button data-mapday="1" aria-label="地圖只顯示第一天"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="railD1">12/27</span></button>
     <button data-mapday="2" aria-label="地圖只顯示第二天"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="railD2">12/28</span></button>
-    <button id="railOverview" aria-label="回到全部行程"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>全覽</span></button>
+    <button id="railOverview" aria-label="地圖全覽"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>全覽</span></button>
     <div class="rail-sep"></div>
     <button id="railSettings" data-open-settings aria-label="開啟設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg><span>設定</span></button>
   </nav>
@@ -333,18 +367,20 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
     <div id="userEdge" hidden></div>
     <div class="mapbar">
       <div class="seg" role="tablist" aria-label="地圖顯示範圍">
-        <button id="tabAll" class="on">全部</button>
+        <button id="tabAll" class="on">兩天</button>
         <button id="tabD1">12/27</button>
         <button id="tabD2">12/28</button>
       </div>
-      <button class="overview" id="overviewBtn">⤢ 回到全部行程</button>
+      <button class="overview" id="overviewBtn" aria-label="地圖全覽">⤢ 全覽</button>
       <span id="focusLabel"></span>
       <button class="loc" id="locBtn">◎ 定位我</button>
       <span class="locmsg" id="locMsg"></span>
-      <span class="locmsg"><i style="display:inline-block;width:16px;height:4px;background:#2e9e5b;border-radius:2px;vertical-align:middle"></i> 步行
-      <i style="display:inline-block;width:16px;height:4px;background:#ef6c00;border-radius:2px;vertical-align:middle"></i> 車行
-      <i style="display:inline-block;width:16px;height:5px;background:#0860a8;border-radius:2px;vertical-align:middle"></i> 地鐵
-      <i style="display:inline-block;width:16px;height:5px;background:#00888e;border-radius:2px;vertical-align:middle"></i> 機場線</span>
+      <span class="locmsg legend" aria-label="路線圖例">
+        <span><i style="background:#2e9e5b"></i>步行</span>
+        <span><i style="background:#ef6c00"></i>車行</span>
+        <span><i style="background:#0860a8;height:5px"></i>地鐵</span>
+        <span><i style="background:#00888e;height:5px"></i>機場線</span>
+      </span>
     </div>
   </div>
 
@@ -380,7 +416,8 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
     <footer>
       <div>行程時間與營業時間照你的行程表；地圖標記為各站位置，導航會開啟 Google 地圖。</div>
       <div id="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></div>
-      <div>v1.0.9</div>
+      <div id="weatherSrc"></div>
+      <div>v1.0.10</div>
     </footer>
   </main>
 </div>
@@ -432,11 +469,12 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
           <button data-notify="on">開</button>
           <button data-notify="off">關</button>
         </span></div>
+      <div class="notify-status" id="notifyStatus"></div>
       <div class="setrow"><span class="lab">提前通知</span>
         <label><input type="number" id="notifyLead" value="15" min="1" max="180" inputmode="numeric" aria-label="提前通知分鐘"> 分鐘</label></div>
     </div></div>
 
-    <div class="setgroup"><h3>行程</h3><div class="setcard">
+    <div class="setgroup" id="settingsTripGroup" hidden><h3>行程</h3><div class="setcard">
       <div class="setrow"><span class="lab">匯入地點<small>貼上地點名稱或 Google 地圖連結</small></span>
         <button class="act" id="importBtn">匯入</button></div>
       <div class="setrow"><span class="lab">離線行程<small>下載一份沒網路也能看的行程</small></span>
@@ -445,7 +483,6 @@ body[data-mapmode="fixed"][data-weathermode="fixed"] .weather{top:calc(var(--map
         <button class="act" id="restoreLegsBtn">還原</button></div>
     </div></div>
 
-    <div class="setfoot" id="notifyStatus"></div>
   </div>
 </div>
 
@@ -547,10 +584,12 @@ function loadTrip(t){
     wEl.hidden=false;
     wEl.innerHTML=Object.keys(t.weather.days).map(function(k){
       var w=t.weather.days[k];
-      return '<div class="wday"><span class="wl">'+w.icon+' '+w.label+' '+w.desc+'</span>'
+      return '<div class="wday" data-wday="'+k+'"><span class="wl">'+w.icon+' '+w.label+' '+w.desc+'</span>'
         +'<span class="wr">'+Math.round(w.lo)+'°–'+Math.round(w.hi)+'°C · 降雨 '+w.rain+'%</span></div>';
-    }).join("")+'<div class="wsrc">'+esc(t.country)+'天氣預報（'+t.weather.source+'，'+t.weather.updated+' 更新）</div>';
-  }else wEl.hidden=true;
+    }).join("");
+    document.getElementById("weatherSrc").textContent=
+      t.country+"天氣預報（"+t.weather.source+"，"+t.weather.updated+" 更新）";
+  }else{wEl.hidden=true;document.getElementById("weatherSrc").textContent="";}
   var dk=Object.keys(t.days);
   document.getElementById("tabD1").textContent=t.days[dk[0]].short;
   document.getElementById("tabD2").textContent=dk[1]?t.days[dk[1]].short:"";
@@ -562,6 +601,7 @@ function loadTrip(t){
   mapDay=0; mapFocus=null; selectedStop=-1;
   ["tabAll","tabD1","tabD2"].forEach(function(id,i){
     document.getElementById(id).classList.toggle("on",i===0);});
+  applyWeatherDay();
   lastCurrent=-2;
   renderList();mountMap();tick(true);
 }
@@ -960,6 +1000,7 @@ function selectStop(idx,scroll){
       document.getElementById(id).classList.toggle("on",i===0);});
     document.querySelectorAll("[data-mapday]").forEach(function(b){
       b.classList.toggle("on",+b.dataset.mapday===0);});
+    applyWeatherDay();
   }
   if(mapFocus&&mapFocus.idx===idx&&mapHandle){ // 已放大在這一站: 只更新高亮, 不重載地圖
     var i=shownPlaces.findIndex(function(p){return p.stop===idx&&!p.sub});
@@ -1016,8 +1057,14 @@ function highlightStop(idx,scroll){
   if(scroll){var el=document.getElementById("stop-"+idx);
     if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}
 }
+/* 天氣跟著選的天數走：全部顯示全部天，選單日只顯示那天 */
+function applyWeatherDay(){
+  document.querySelectorAll("#weather .wday").forEach(function(el){
+    el.hidden=!!(mapDay&&+el.dataset.wday!==mapDay);});
+}
 function setMapDay(d){
   mapDay=d; mapFocus=null; selectedStop=-1;
+  applyWeatherDay();
   ["tabAll","tabD1","tabD2"].forEach(function(id,i){
     document.getElementById(id).classList.toggle("on",i===d);
   });
@@ -1628,11 +1675,13 @@ function checkNotifications(now){
 /* ---- 設定面板：顯示 / 通知 / 行程分類，主畫面只留設定入口 ---- */
 function updateSettingsState(){
   var inTrip=!document.getElementById("tripView").hidden&&!!TRIP;
+  // 選擇行程畫面不顯示「行程」分類（匯入/離線/還原在外面不能用），進了行程才出現
+  document.getElementById("settingsTripGroup").hidden=!inTrip;
+  if(!inTrip)return;
   ["importBtn","offlineBtn","restoreLegsBtn"].forEach(function(id){
-    document.getElementById(id).disabled=!inTrip;});
+    document.getElementById(id).disabled=false;});
   var hint=document.getElementById("restoreLegsHint");
-  if(!inTrip)hint.textContent="先選一趟行程後可用";
-  else{
+  {
     var n=Object.keys(tripEdits().legs).length;
     hint.textContent=n?("已修改 "+n+" 段路程"):"目前是原本路程";
     document.getElementById("restoreLegsBtn").disabled=!n;
@@ -1666,8 +1715,12 @@ try{var wm=localStorage.getItem("tripWeatherMode");
   if(wm==="fixed"||wm==="scroll"||wm==="hidden")weatherMode=wm;}catch(e){}
 function syncStickyOffsets(){
   var mw=document.querySelector(".mapwrap");
-  document.documentElement.style.setProperty("--mapwrap-h",
-    (mw&&mapMode==="fixed"?mw.offsetHeight:0)+"px");
+  var mh=0;
+  if(mw&&mapMode==="fixed"){
+    var cs=getComputedStyle(mw);
+    mh=mw.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+  }
+  document.documentElement.style.setProperty("--mapwrap-h",mh+"px");
 }
 function applyWeatherMode(mode){
   weatherMode=mode;
